@@ -1,0 +1,60 @@
+Manual Database Setup Instructions for XAMPP
+
+Step 1: Access phpMyAdmin
+- Open XAMPP Control Panel
+- Start Apache and MySQL services
+- Click "Admin" button next to MySQL, or go to: http://localhost/phpmyadmin
+
+Step 2: Create Database
+- Click "New" in the left sidebar
+- Enter database name: wemakestudio_exhibitions
+- Select "utf8mb4_unicode_ci" collation
+- Click "Create"
+
+Step 3: Import Schema
+- Select the "wemakestudio_exhibitions" database
+- Click "Import" tab
+- Choose file: database/schema.sql
+- Click "Go" to import
+
+Step 4: Import Updates
+- Still in the same database
+- Click "Import" tab again
+- Choose file: database/updates.sql  
+- Click "Go" to import updates
+
+Step 5: Verify Tables
+- You should see these tables created:
+  - users
+  - exhibitions
+  - exhibition_stands
+  - email_campaigns
+  - email_logs
+  - human_review_queue
+  - system_settings
+  - And many more...
+
+Step 6: Default Admin User
+- A default admin user is created:
+  Username: admin
+  Password: admin123
+  Email: admin@wemakestudio.com
+
+Step 7: Update Configuration
+- Open config/database.php
+- Verify database settings match your XAMPP setup:
+  - host: localhost
+  - username: root
+  - password: (empty by default in XAMPP)
+  - database: wemakestudio_exhibitions
+
+Step 8: Test the Application
+- Go to: http://localhost/Project Management Sales hub/frontend/index.html
+- Login with admin/admin123
+- Change the default password immediately
+
+Troubleshooting:
+- If import fails, check MySQL error logs in XAMPP
+- Ensure MySQL service is running
+- Check file permissions on database files
+- Verify XAMPP MySQL port (usually 3306) is not blocked

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEMakeStudio - Exhibition Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .status-uncontacted { background-color: #9CA3AF; }
+        .status-contacted { background-color: #3B82F6; }
+        .status-responded { background-color: #8B5CF6; }
+        .status-brief_sent { background-color: #10B981; }
+        .status-won { background-color: #059669; }
+        .status-lost { background-color: #EF4444; }
+        .status-not_interested { background-color: #6B7280; }
+        
+        .floorplan-stand {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .floorplan-stand:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in { animation: slideIn 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-lucide="building" class="w-8 h-8 text-blue-600 mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">WEMakeStudio</span>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#dashboard" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="#exhibitions" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Exhibitions</a>
+                        <a href="#leads" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Leads</a>
+                        <a href="#campaigns" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Campaigns</a>
+                        <a href="#floorplans" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Floor Plans</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="notificationBtn" class="relative p-2 text-gray-600 hover:text-gray-900">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://picsum.photos/seed/user1/40/40.jpg" alt="User" class="w-8 h-8 rounded-full">
+                        <div>
+                            <p id="userName" class="text-sm font-medium text-gray-900">Loading...</p>
+                            <p id="userRole" class="text-xs text-gray-500">Loading...</p>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="text-gray-600 hover:text-gray-900">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Login Section -->
+        <div id="loginSection" class="min-h-screen flex items-center justify-center">
+            <div class="max-w-md w-full space-y-8 glass-effect p-8 rounded-2xl shadow-xl">
+                <div>
+                    <div class="mx-auto flex items-center justify-center">
+                        <i data-lucide="building" class="w-12 h-12 text-blue-600"></i>
+                    </div>
+                    <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                        Sign in to WEMakeStudio
+                    </h2>
+                    <p class="mt-2 text-center text-sm text-gray-600">
+                        Exhibition Management & Lead Generation Platform
+                    </p>
+                </div>
+                <form id="loginForm" class="mt-8 space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-700">Username or Email</label>
+                            <input id="username" name="username" type="text" required
+                                class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                                placeholder="Enter your username or email">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input id="password" name="password" type="password" required
+                                class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                                placeholder="Enter your password">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember-me" name="remember-me" type="checkbox"
+                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+                                Remember me
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit"
+                            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                                <i data-lucide="lock" class="w-5 h-5 text-blue-500 group-hover:text-blue-400"></i>
+                            </span>
+                            Sign in
+                        </button>
+                    </div>
+
+                    <div id="loginError" class="hidden text-red-600 text-sm text-center"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+                <p class="mt-2 text-gray-600">Welcome back! Here's what's happening with your exhibitions.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-blue-100 rounded-lg p-3">
+                            <i data-lucide="calendar" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Active Exhibitions</p>
+                            <p id="activeExhibitionsCount" class="text-2xl font-bold text-gray-900">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-green-100 rounded-lg p-3">
+                            <i data-lucide="users" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Leads</p>
+                            <p id="totalLeadsCount" class="text-2xl font-bold text-gray-900">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-purple-100 rounded-lg p-3">
+                            <i data-lucide="mail" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Emails Sent</p>
+                            <p id="emailsSentCount" class="text-2xl font-bold text-gray-900">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-yellow-100 rounded-lg p-3">
+                            <i data-lucide="trophy" class="w-6 h-6 text-yellow-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Projects Won</p>
+                            <p id="projectsWonCount" class="text-2xl font-bold text-gray-900">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Quick Actions -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h2>
+                    <div id="recentActivity" class="space-y-3">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl shadow-lg">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="showCreateExhibitionModal()" class="flex items-center justify-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600 mr-2"></i>
+                            <span class="text-sm font-medium text-blue-900">New Exhibition</span>
+                        </button>
+                        <button onclick="showCreateCampaignModal()" class="flex items-center justify-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
+                            <i data-lucide="send" class="w-5 h-5 text-green-600 mr-2"></i>
+                            <span class="text-sm font-medium text-green-900">New Campaign</span>
+                        </button>
+                        <button onclick="showUploadFloorplanModal()" class="flex items-center justify-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors">
+                            <i data-lucide="upload" class="w-5 h-5 text-purple-600 mr-2"></i>
+                            <span class="text-sm font-medium text-purple-900">Upload Floorplan</span>
+                        </button>
+                        <button onclick="showHumanReviewQueue()" class="flex items-center justify-center p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors">
+                            <i data-lucide="message-square" class="w-5 h-5 text-yellow-600 mr-2"></i>
+                            <span class="text-sm font-medium text-yellow-900">Review Queue</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other sections will be added dynamically -->
+        <div id="contentArea"></div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/exhibitions.js"></script>
+    <script src="js/leads.js"></script>
+    <script src="js/campaigns.js"></script>
+    <script src="js/floorplans.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
